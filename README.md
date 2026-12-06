@@ -2,94 +2,99 @@
 
 **Live dashboard:** https://larasem-researcher.github.io/arbeidsongevallen/
 
-**Central question:** In which sectors do dangerous work, work pressure and work accidents come
-together, and what does that say about where safety culture matters most?
+**Centrale vraag:** In welke bedrijfstakken komen gevaarlijk werk, werkdruk en arbeidsongevallen
+samen, en wat zegt dat over waar veiligheidscultuur het meest telt?
 
-<!-- TODO: short motivation and who this is for -->
+<!-- TODO: korte motivatie en voor wie dit is -->
 
 ## Data
 
-All tables are CBS StatLine open data (CC BY 4.0). Source: CBS/TNO, Nationale Enquête
-Arbeidsomstandigheden (NEA). They break down by sector (SBI 2008) and year and join on both.
+Alle tabellen zijn open data van CBS StatLine (CC BY 4.0). Bron: CBS/TNO, Nationale Enquête
+Arbeidsomstandigheden (NEA). Ze zijn uitgesplitst naar bedrijfstak (SBI 2008) en jaar, en worden
+op die twee gekoppeld.
 
-| Table | Contents | Period |
+| Tabel | Inhoud | Periode |
 |---|---|---|
 | [83158NED](https://opendata.cbs.nl/#/CBS/nl/dataset/83158NED) | Arbeidsongevallen werknemers; bedrijfstak | 2014-2025 |
-| [84031NED](https://opendata.cbs.nl/#/CBS/nl/dataset/84031NED) | Arbeidsongevallen 4+ dagen verzuim; bedrijfskenmerken (sector, establishment size) | 2014-2024 |
+| [84031NED](https://opendata.cbs.nl/#/CBS/nl/dataset/84031NED) | Arbeidsongevallen 4+ dagen verzuim; bedrijfskenmerken (bedrijfstak, bedrijfsgrootte) | 2014-2024 |
 | [84030NED](https://opendata.cbs.nl/#/CBS/nl/dataset/84030NED) | Arbeidsongevallen 4+ dagen verzuim; kenmerken ongeval | 2014-2024 |
 | [83157NED](https://opendata.cbs.nl/#/CBS/nl/dataset/83157NED) | Psychosociale arbeidsbelasting werknemers; bedrijfstak | 2014-2025 |
 | [83159NED](https://opendata.cbs.nl/#/CBS/nl/dataset/83159NED) | Fysieke arbeidsbelasting werknemers; bedrijfstak | 2014-2025 |
-| [83156NED](https://opendata.cbs.nl/#/CBS/nl/dataset/83156NED) | Duurzame inzetbaarheid werknemers; bedrijfstak (optional) | 2014-2025 |
+| [83156NED](https://opendata.cbs.nl/#/CBS/nl/dataset/83156NED) | Duurzame inzetbaarheid werknemers; bedrijfstak (optioneel) | 2014-2025 |
 
-Variable descriptions and units for every table are in `data/codebook.csv`.
+Beschrijvingen en eenheden van alle variabelen staan in `data/codebook.csv`.
 
-### Things to know
+### Goed om te weten
 
-- **Confidence intervals.** NEA figures are survey estimates. Each value comes with a 95%
-  interval (the `Marges` dimension), kept as `_lo` / `_hi` columns and shown as error bars.
-- **Series break in 2022.** From report year 2022 the NEA data are collected and processed
-  differently. Some items, such as victimisation at work, only compare from 2022 onward.
-  Charts mark the break with a dashed line.
-- **Series break in 2018 for "gevaarlijk werk".** The question changed; the table has separate
-  columns before and from 2018.
-- 84031NED and 84030NED report numbers of accidents (x 1,000), not percentages.
+- **Betrouwbaarheidsintervallen.** De NEA-cijfers zijn schattingen op basis van een enquête. Bij
+  elke waarde hoort een 95%-interval (de dimensie `Marges`). Die blijven bewaard als kolommen
+  `_lo` / `_hi` en worden in de grafieken getoond als foutbalken of banden.
+- **Trendbreuk in 2022.** Vanaf verslagjaar 2022 zijn de NEA-gegevens op enkele punten anders
+  verzameld en verwerkt. Sommige onderwerpen, zoals slachtofferschap op het werk, zijn pas vanaf
+  2022 onderling vergelijkbaar. De grafieken markeren de breuk met een stippellijn.
+- **Trendbreuk in 2018 voor "gevaarlijk werk".** De vraag is toen veranderd; de tabel heeft aparte
+  kolommen voor de jaren tot en vanaf 2018.
+- 84031NED en 84030NED geven aantallen ongevallen (x 1.000), geen percentages.
 
-## How to run
+## Zo draai je de analyse
 
-Requires R (>= 4.1). Missing packages are installed on first run.
+Nodig: R (versie 4.1 of hoger). Ontbrekende pakketten worden bij de eerste keer automatisch
+geïnstalleerd.
 
 ```r
 source("run_all.R")
 ```
 
-or step by step:
+of stap voor stap:
 
-1. `R/01_download.R` - downloads the tables to `data/raw/`, writes labelled `.rds` files and the codebook
-2. `R/02_build_sector_year.R` - joins accidents, physical and psychosocial load and job satisfaction into `data/processed/sector_year.csv` (one row per sector per year)
-3. `R/03_figures.R` - writes the charts to `output/figures/`
-4. `R/04_export_json.R` - exports the data for the interactive visualisation to `viz/public/data/`
+1. `R/01_download.R` - downloadt de tabellen naar `data/raw/` en schrijft gelabelde `.rds`-bestanden en het codeboek
+2. `R/02_build_sector_year.R` - koppelt ongevallen, fysieke en psychosociale belasting en tevredenheid tot `data/processed/sector_year.csv` (één rij per bedrijfstak per jaar)
+3. `R/03_figures.R` - maakt de grafieken in `output/figures/`
+4. `R/04_export_json.R` - exporteert de data voor het interactieve dashboard naar `viz/public/data/`
 
-## Interactive visualisation (React + D3)
+## Interactief dashboard (React + D3)
 
-`viz/` is a small React app that uses D3 for scales, axes and animated transitions:
+`viz/` is een kleine React-app die D3 gebruikt voor schalen, assen en animaties:
 
-- **Bedrijfstakken vergeleken** - scatter plot per sector with selectable measures on both axes and
-  dot size, a year selector (or the 2022-2025 average), optional 95% intervals, the correlation (r)
-  and a trend line. Hover for values, click to follow a sector.
-- **Ontwikkeling door de tijd** - trend lines with confidence bands for the followed sectors
-  against all sectors, with the 2022 NEA break marked.
-- **Wat voor ongevallen leiden tot verzuim?** - causes of accidents with 4+ days absence per year (2017-2024).
+- **Bedrijfstakken vergeleken** - spreidingsdiagram per bedrijfstak. Je kiest zelf de maten op
+  beide assen en voor de grootte van de stippen, een jaar (of het gemiddelde van 2022-2025) en of
+  je de 95%-intervallen wilt zien. De correlatie (r) en een trendlijn staan erbij. Beweeg over een
+  stip voor de waarden, klik om een bedrijfstak te volgen.
+- **Ontwikkeling door de tijd** - trendlijnen met betrouwbaarheidsbanden voor de gevolgde
+  bedrijfstakken, naast het totaal van alle bedrijfstakken, met de trendbreuk van 2022 gemarkeerd.
+- **Wat voor ongevallen leiden tot verzuim?** - oorzaken van ongevallen met 4 of meer dagen
+  verzuim, per jaar (2017-2024).
 
-Requires Node.js (>= 20). After running the R pipeline:
+Nodig: Node.js (versie 20 of hoger). Na het draaien van de R-analyse:
 
 ```bash
 cd viz
 npm install
 npm run dev      # open http://localhost:5173
-npm run build    # static site in viz/dist/
+npm run build    # statische site in viz/dist/
 ```
 
-Every push to `main` that changes `viz/` rebuilds and republishes the dashboard on GitHub Pages
-(`.github/workflows/pages.yml`).
+Elke push naar `main` die iets in `viz/` verandert, bouwt het dashboard opnieuw en publiceert het
+op GitHub Pages (`.github/workflows/pages.yml`).
 
-Note: for the 2022-2025 average the 95% interval shown is the mean of the yearly bounds, a rough
-indication rather than a proper interval for the average.
+Let op: bij het gemiddelde van 2022-2025 is het getoonde 95%-interval het gemiddelde van de
+jaarlijkse grenzen. Dat is een ruwe indicatie, geen echt interval voor het gemiddelde.
 
-## Structure
+## Mappen
 
 ```
-R/                 analysis scripts (00_setup.R is sourced by all)
-data/raw/          CBS downloads (not in git)
-data/processed/    cleaned and joined data
-data/codebook.csv  variable descriptions per table
-output/figures/    charts
-viz/               interactive React + D3 visualisation
+R/                 analysescripts (00_setup.R wordt door alle scripts geladen)
+data/raw/          CBS-downloads (niet in git)
+data/processed/    opgeschoonde en gekoppelde data
+data/codebook.csv  beschrijving van de variabelen per tabel
+output/figures/    grafieken
+viz/               interactief dashboard (React + D3)
 ```
 
-## Findings
+## Bevindingen
 
 <!-- TODO -->
 
-## License
+## Licentie
 
-Code: <!-- TODO: e.g. MIT -->. Data: CC BY 4.0, CBS/TNO.
+Code: <!-- TODO: bijvoorbeeld MIT -->. Data: CC BY 4.0, CBS/TNO.
