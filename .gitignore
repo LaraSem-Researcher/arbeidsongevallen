@@ -1,0 +1,23 @@
+# R / RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# Raw CBS downloads: re-create with R/01_download.R
+data/raw/
+
+# Local notes for Claude, not for the public repo
+CLAUDE.md
+
+# OS
+.DS_Store
+
+Rplots.pdf
+
+# Interactive visualisation
+viz/node_modules/
+viz/dist/
+
+# Local app settings
+.claude/
