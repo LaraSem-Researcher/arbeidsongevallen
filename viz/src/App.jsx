@@ -120,7 +120,7 @@ function Dashboard({ sectors, oorzaken, meta }) {
                 aria-pressed={!!c}
                 title={s.sector}
               >
-                {s.sbi} {s.sector}
+                {s.sector}
               </button>
             );
           })}

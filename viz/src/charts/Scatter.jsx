@@ -127,7 +127,7 @@ export default function Scatter({ rows, measures, xKey, yKey, sizeKey, year, avg
           x: px, y: py,
           content: (
             <>
-              <strong>{d.sbi} {d.sector}</strong>
+              <strong>{d.sector}</strong>
               {[xKey, yKey, sizeKey].filter(Boolean).map((k) => (
                 <div key={k} className="tip-row">
                   <span>{label(k)}</span>
