@@ -71,7 +71,7 @@ function Dashboard({ sectors, oorzaken, meta }) {
         <h1>Waar komen gevaarlijk werk, werkdruk en arbeidsongevallen samen?</h1>
         <p className="lede">
           Per bedrijfstak: het aandeel werknemers met een arbeidsongeval naast hun fysieke en psychische
-          werkbelasting. Gekleurde bedrijfstakken volg je ook in de trendgrafiek; standaard zijn dat energie,
+          werkbelasting. De geselecteerde bedrijfstakken volg je ook in de trendgrafiek; standaard zijn dat energie,
           bouw en vervoer en opslag. Klik op een stip of een knop om bedrijfstakken toe te voegen of weg te halen.
         </p>
       </header>
